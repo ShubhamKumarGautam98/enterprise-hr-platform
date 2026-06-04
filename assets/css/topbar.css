@@ -1,0 +1,213 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   topbar.css  — Enterprise Edition
+   3-zone layout: Brand | Cycle Selector | Actions
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* ══════════════════════════════════════════════════════
+   TOPBAR SHELL
+   ══════════════════════════════════════════════════════ */
+
+.enterprise-topbar {
+  height:          88px;
+  min-height:      88px;
+  background:      #FFFFFF;
+  border-bottom:   1px solid #E2E8F0;
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  padding:         0 32px;
+  flex-shrink:     0;
+  box-sizing:      border-box;
+}
+
+/* ══════════════════════════════════════════════════════
+   LEFT — BRAND BLOCK
+   ══════════════════════════════════════════════════════ */
+
+.topbar-brand {
+  display:     flex;
+  align-items: center;
+  gap:         14px;
+  flex-shrink: 0;
+}
+
+.brand-icon {
+  width:           52px;
+  height:          52px;
+  border-radius:   14px;
+  background:      #2563EB;
+  color:           #FFFFFF;
+  font-weight:     700;
+  font-size:       20px;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  flex-shrink:     0;
+  letter-spacing:  -0.01em;
+  user-select:     none;
+}
+
+.brand-text {
+  display:        flex;
+  flex-direction: column;
+  gap:            3px;
+}
+
+.brand-title {
+  font-size:      20px;
+  font-weight:    700;
+  color:          #0F172A;
+  line-height:    1.2;
+  letter-spacing: -0.01em;
+  white-space:    nowrap;
+}
+
+.brand-subtitle {
+  font-size:   14px;
+  font-weight: 500;
+  color:       #64748B;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* ══════════════════════════════════════════════════════
+   CENTER — CYCLE SELECTOR
+   ══════════════════════════════════════════════════════ */
+
+.topbar-center {
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  flex:            1;
+  padding:         0 32px;
+}
+
+.cycle-selector {
+  display:         flex;
+  align-items:     center;
+  gap:             10px;
+  height:          48px;
+  padding:         0 20px;
+  border:          1px solid #E2E8F0;
+  border-radius:   12px;
+  background:      #FFFFFF;
+  font-size:       15px;
+  font-weight:     600;
+  color:           #0F172A;
+  white-space:     nowrap;
+  cursor:          pointer;
+  transition:      background 0.15s ease, border-color 0.15s ease;
+  user-select:     none;
+}
+
+.cycle-selector:hover {
+  background:    #F8FAFC;
+  border-color:  #CBD5E1;
+}
+
+.cycle-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.cycle-chevron {
+  font-size:   11px;
+  color:       #94A3B8;
+  margin-left: 2px;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════════════════════
+   RIGHT — ACTION STRIP
+   ══════════════════════════════════════════════════════ */
+
+.topbar-actions {
+  display:     flex;
+  align-items: center;
+  gap:         10px;
+  flex-shrink: 0;
+}
+
+/* ── Icon buttons (notification, help) ── */
+.action-btn {
+  position:        relative;
+  width:           48px;
+  height:          48px;
+  border:          1px solid #E2E8F0;
+  border-radius:   12px;
+  background:      #FFFFFF;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  font-size:       18px;
+  cursor:          pointer;
+  transition:      background 0.15s ease, border-color 0.15s ease;
+  user-select:     none;
+  flex-shrink:     0;
+}
+
+.action-btn:hover {
+  background:   #F8FAFC;
+  border-color: #CBD5E1;
+}
+
+/* ── Notification badge ── */
+.notif-badge {
+  position:        absolute;
+  top:             6px;
+  right:           6px;
+  width:           18px;
+  height:          18px;
+  border-radius:   50%;
+  background:      #EF4444;
+  color:           #FFFFFF;
+  font-size:       10px;
+  font-weight:     700;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  line-height:     1;
+  border:          2px solid #FFFFFF;
+}
+
+/* ── Profile menu ── */
+.profile-menu {
+  display:       flex;
+  align-items:   center;
+  gap:           8px;
+  height:        48px;
+  padding:       0 16px;
+  border:        1px solid #E2E8F0;
+  border-radius: 14px;
+  background:    #FFFFFF;
+  cursor:        pointer;
+  transition:    background 0.15s ease, border-color 0.15s ease;
+  user-select:   none;
+  flex-shrink:   0;
+}
+
+.profile-menu:hover {
+  background:   #F8FAFC;
+  border-color: #CBD5E1;
+}
+
+.avatar {
+  width:           40px;
+  height:          40px;
+  border-radius:   50%;
+  background:      #2563EB;
+  color:           #FFFFFF;
+  font-weight:     700;
+  font-size:       15px;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  flex-shrink:     0;
+  letter-spacing:  -0.01em;
+  user-select:     none;
+}
+
+.profile-chevron {
+  font-size: 11px;
+  color:     #94A3B8;
+}

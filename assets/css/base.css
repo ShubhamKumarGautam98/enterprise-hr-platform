@@ -1,0 +1,55 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   base.css
+   CSS reset + root custom properties.
+   All other CSS files depend on the variables declared here.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* CSS custom properties are injected at runtime by theme_config.get_css_variables()
+   into a <style> block that wraps :root { … }.
+   This file only contains the static reset layer. */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  tab-size: 4;
+}
+
+body {
+  font-family:    var(--font-primary);
+  font-size:      var(--text-base);
+  font-weight:    var(--font-weight-regular);
+  line-height:    var(--leading-normal);
+  color:          var(--color-text-primary);
+  background:     var(--color-page-bg);
+  height:         100vh;
+  overflow:       hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+ul, ol {
+  list-style: none;
+}

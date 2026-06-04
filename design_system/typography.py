@@ -1,0 +1,10 @@
+TEXT_XS = "12px"
+TEXT_SM = "13px"
+TEXT_MD = "14px"
+TEXT_LG = "16px"
+TEXT_XL = "20px"
+TEXT_2XL = "28px"
+TEXT_3XL = "36px"
+
+FONT_PRIMARY = "Inter, Segoe UI, sans-serif"
+FONT_MONO = "JetBrains Mono, monospace"

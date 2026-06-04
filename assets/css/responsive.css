@@ -1,0 +1,68 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   responsive.css
+   Breakpoint-based overrides for the enterprise layout.
+   The platform is primarily desktop-first but degrades gracefully.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* ── Large desktop (≥1600px) ── */
+@media (min-width: 1600px) {
+  .kpi-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ── Standard desktop (1200px–1599px) — default layout, no changes needed ── */
+
+/* ── Compact desktop / large tablet (900px–1199px) ── */
+@media (max-width: 1199px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .two-column-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Tablet (600px–899px) ── */
+@media (max-width: 899px) {
+  .enterprise-sidebar {
+    width:     220px;
+    min-width: 220px;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .topbar-subtitle {
+    display: none;
+  }
+
+  .topbar-chip {
+    display: none;
+  }
+}
+
+/* ── Mobile (< 600px) — sidebar collapses entirely ── */
+@media (max-width: 599px) {
+  .enterprise-sidebar {
+    display: none;
+  }
+
+  .workspace {
+    padding: var(--space-4);
+  }
+
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .two-column-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-title {
+    font-size: var(--text-2xl);
+  }
+}

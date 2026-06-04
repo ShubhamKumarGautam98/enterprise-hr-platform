@@ -1,0 +1,424 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   sidebar.css  — Enterprise Edition
+   Matches the Workday / Rippling / Deel reference screenshot.
+
+   ARCHITECTURE NOTE
+   ─────────────────
+   Accordion state is driven entirely by Python-rendered CSS classes.
+   JS only toggles them as an immediate visual feedback layer before rerun.
+
+   .sidebar-group-children          → hidden by default
+   .sidebar-group-children-open     → visible (Python adds when expanded)
+   .sidebar-group-open              → group row open style (arrow rotated)
+   ───────────────────────────────────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ══════════════════════════════════════════════════════
+   DESIGN TOKENS
+   ══════════════════════════════════════════════════════ */
+:root {
+  /* Layout */
+  --sidebar-width:       260px;
+
+  /* Surfaces */
+  --sidebar-bg:          #FFFFFF;
+  --sidebar-border:      #E5E7EB;
+  --hover-bg:            #F9FAFB;
+  --active-bg:           #EEF4FF;
+  --active-hover-bg:     #E0EAFF;
+
+  /* Text */
+  --text-primary:        #111827;
+  --text-secondary:      #374151;
+  --text-muted:          #6B7280;
+  --text-disabled:       #9CA3AF;
+  --text-inverse:        #FFFFFF;
+  --text-active:         #2563EB;
+
+  /* Brand */
+  --brand-blue:          #2563EB;
+  --brand-blue-light:    #DBEAFE;
+
+  /* Logo */
+  --logo-icon-bg:        #3B82F6;
+  --logo-icon-radius:    12px;
+  --logo-block-height:   72px;
+
+  /* Type scale */
+  --font-family:         'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --text-xs:             11px;
+  --text-sm:             13px;
+  --text-base:           14px;
+  --text-lg:             20px;
+  --text-logo-sub:       12px;
+
+  /* Radius */
+  --radius-sm:           6px;
+  --radius-md:           8px;
+  --radius-lg:           12px;
+  --radius-full:         9999px;
+
+  /* Scrollbar */
+  --scroll-thumb:        #D1D5DB;
+  --scroll-thumb-hover:  #9CA3AF;
+}
+
+/* ══════════════════════════════════════════════════════
+   SIDEBAR SHELL
+   ══════════════════════════════════════════════════════ */
+
+.enterprise-sidebar {
+  width:          var(--sidebar-width);
+  min-width:      var(--sidebar-width);
+  height:         100vh;
+  background:     var(--sidebar-bg);
+  border-right:   1px solid var(--sidebar-border);
+  display:        flex;
+  flex-direction: column;
+  overflow:       hidden;
+  flex-shrink:    0;
+  font-family:    var(--font-family);
+  box-sizing:     border-box;
+}
+
+/* ── Scrollable nav area ── */
+.sidebar-nav {
+  flex:       1;
+  overflow-y: auto;
+  padding:    0 12px 16px;
+}
+
+.sidebar-nav::-webkit-scrollbar        { width: 4px; }
+.sidebar-nav::-webkit-scrollbar-track  { background: transparent; }
+.sidebar-nav::-webkit-scrollbar-thumb  {
+  background:    var(--scroll-thumb);
+  border-radius: var(--radius-full);
+}
+.sidebar-nav::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); }
+
+/* ══════════════════════════════════════════════════════
+   LOGO / BRAND BLOCK
+   ══════════════════════════════════════════════════════ */
+
+.sidebar-logo {
+  display:        flex;
+  align-items:    center;
+  gap:            12px;
+  height:         var(--logo-block-height);
+  min-height:     var(--logo-block-height);
+  padding:        0 16px;
+  border-bottom:  1px solid var(--sidebar-border);
+  flex-shrink:    0;
+}
+
+.sidebar-logo-icon {
+  width:            40px;
+  height:           40px;
+  border-radius:    var(--logo-icon-radius);
+  background:       var(--logo-icon-bg);
+  color:            var(--text-inverse);
+  display:          flex;
+  align-items:      center;
+  justify-content:  center;
+  font-weight:      700;
+  font-size:        15px;
+  letter-spacing:   -0.01em;
+  flex-shrink:      0;
+}
+
+.sidebar-logo-title {
+  font-size:      var(--text-lg);
+  font-weight:    700;
+  color:          var(--text-primary);
+  line-height:    1.2;
+  letter-spacing: -0.02em;
+}
+
+.sidebar-logo-subtitle {
+  font-size:   var(--text-logo-sub);
+  color:       var(--text-disabled);
+  margin-top:  2px;
+  font-weight: 400;
+}
+
+/* ══════════════════════════════════════════════════════
+   SECTION LABELS   (MAIN · LOCATIONS · MODULES · REPORTS)
+   ══════════════════════════════════════════════════════ */
+
+.sidebar-section {
+  margin-bottom: 4px;
+}
+
+.sidebar-group-title {
+  font-size:      10px;
+  font-weight:    700;
+  color:          var(--text-disabled);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding:        20px 8px 6px;
+  line-height:    1;
+  pointer-events: none;
+  user-select:    none;
+}
+
+/* ══════════════════════════════════════════════════════
+   NAV ITEMS  — base row
+   ══════════════════════════════════════════════════════ */
+
+.sidebar-item {
+  display:        flex;
+  align-items:    center;
+  gap:            10px;
+  height:         38px;
+  padding:        0 10px;
+  border-radius:  var(--radius-md);
+  margin-bottom:  1px;
+  font-size:      var(--text-base);
+  font-weight:    500;
+  color:          var(--text-secondary);
+  cursor:         pointer;
+  user-select:    none;
+  /* NO transform/translate */
+  transition:     background 0.15s ease, color 0.15s ease;
+  box-sizing:     border-box;
+  white-space:    nowrap;
+  overflow:       hidden;
+}
+
+.sidebar-item:hover {
+  background: var(--hover-bg);
+}
+
+/* ── Icon wrapper ── */
+.sidebar-item-icon {
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  width:           18px;
+  height:          18px;
+  flex-shrink:     0;
+  color:           var(--text-muted);
+  transition:      color 0.15s ease;
+}
+
+/* ── Label text ── */
+.sidebar-item-label {
+  flex:          1;
+  overflow:      hidden;
+  text-overflow: ellipsis;
+  white-space:   nowrap;
+}
+
+/* ── Nested dot indicator (depth > 0) ── */
+.sidebar-item-dot {
+  width:         6px;
+  height:        6px;
+  border-radius: var(--radius-full);
+  background:    var(--text-disabled);
+  flex-shrink:   0;
+  margin-left:   3px;
+  transition:    background 0.15s ease;
+}
+
+/* ══════════════════════════════════════════════════════
+   ACTIVE STATE — soft blue pill, no border / shadow
+   ══════════════════════════════════════════════════════ */
+
+.sidebar-item.active {
+  background:  var(--active-bg);
+  color:       var(--text-active);
+  font-weight: 600;
+}
+
+.sidebar-item.active .sidebar-item-icon {
+  color: var(--text-active);
+}
+
+.sidebar-item.active .sidebar-item-dot {
+  background: var(--text-active);
+}
+
+.sidebar-item.active:hover {
+  background: var(--active-hover-bg);
+}
+
+/* ══════════════════════════════════════════════════════
+   DISABLED
+   ══════════════════════════════════════════════════════ */
+
+.sidebar-item.sidebar-disabled {
+  opacity:        0.4;
+  cursor:         not-allowed;
+  pointer-events: none;
+}
+
+/* ══════════════════════════════════════════════════════
+   DEPTH INDENTATION
+   ══════════════════════════════════════════════════════ */
+
+/* depth-1: direct children of a section group (e.g. Payroll children) */
+.sidebar-indent-1 {
+  padding-left: 14px;
+  font-size:    var(--text-sm);
+  color:        var(--text-muted);
+  height:       36px;
+}
+
+.sidebar-indent-1:hover { color: var(--text-secondary); }
+
+.sidebar-indent-1.active {
+  color:       var(--text-active);
+  font-weight: 600;
+}
+
+/* depth-2 */
+.sidebar-indent-2 {
+  padding-left: 24px;
+  font-size:    var(--text-sm);
+  color:        var(--text-muted);
+  height:       34px;
+}
+
+.sidebar-indent-2:hover { color: var(--text-secondary); }
+
+.sidebar-indent-2.active {
+  color:       var(--text-active);
+  font-weight: 600;
+}
+
+/* depth-3 */
+.sidebar-indent-3 {
+  padding-left: 36px;
+  font-size:    var(--text-sm);
+  color:        var(--text-muted);
+  height:       32px;
+}
+
+/* depth-4 */
+.sidebar-indent-4 {
+  padding-left: 48px;
+  font-size:    var(--text-sm);
+  color:        var(--text-muted);
+  height:       32px;
+}
+
+/* ══════════════════════════════════════════════════════
+   ACCORDION GROUPS
+   ══════════════════════════════════════════════════════ */
+
+.sidebar-group {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+}
+
+/* Group label takes remaining space */
+.sidebar-group-label {
+  flex:          1;
+  white-space:   nowrap;
+  overflow:      hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Chevron ── */
+.sidebar-group-arrow {
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  width:           20px;
+  height:          20px;
+  flex-shrink:     0;
+  color:           var(--text-disabled);
+  border-radius:   var(--radius-sm);
+  margin-left:     4px;
+  /* Smooth rotation — NO scale */
+  transition:      transform 0.2s ease, color 0.15s ease, background 0.15s ease;
+}
+
+/* Hover: subtle bg, slightly darker arrow */
+.sidebar-group:hover .sidebar-group-arrow {
+  color: var(--text-muted);
+  /* NO scale(1.1) */
+}
+
+.sidebar-group-arrow:hover {
+  background: var(--hover-bg);
+}
+
+/* Open: rotated 90° */
+.sidebar-group.sidebar-group-open .sidebar-group-arrow {
+  transform: rotate(90deg);
+  color:     var(--text-muted);
+}
+
+/* Active group header */
+.sidebar-group.active .sidebar-item-icon,
+.sidebar-group.active .sidebar-group-label {
+  color: var(--text-active);
+}
+
+/* ── Children container ── */
+
+/* Hidden by default — Python controls visibility via class */
+.sidebar-group-children {
+  display: none;
+}
+
+/* Visible when Python adds this class (group is expanded) */
+.sidebar-group-children-open {
+  display: block;
+}
+
+/* ══════════════════════════════════════════════════════
+   FOOTER
+   ══════════════════════════════════════════════════════ */
+
+.sidebar-footer {
+  padding:      12px 16px 16px;
+  border-top:   1px solid var(--sidebar-border);
+  font-size:    11px;
+  color:        var(--text-disabled);
+  line-height:  1.7;
+  flex-shrink:  0;
+}
+
+.sidebar-footer-version {
+  font-weight: 500;
+}
+
+/* ══════════════════════════════════════════════════════
+   NATIVE STREAMLIT SIDEBAR OVERRIDES
+   Injected via st.sidebar.markdown()
+   ══════════════════════════════════════════════════════ */
+
+.sidebar-section-header {
+  font-family:    var(--font-family);
+  font-size:      10px;
+  font-weight:    700;
+  color:          var(--text-disabled);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding:        20px 8px 6px;
+  line-height:    1;
+  pointer-events: none;
+  user-select:    none;
+}
+
+.sidebar-item-disabled {
+  display:        flex;
+  align-items:    center;
+  gap:            10px;
+  height:         38px;
+  padding:        0 10px;
+  border-radius:  var(--radius-md);
+  margin-bottom:  1px;
+  font-family:    var(--font-family);
+  font-size:      var(--text-base);
+  font-weight:    500;
+  color:          var(--text-secondary);
+  opacity:        0.4;
+  cursor:         not-allowed;
+  user-select:    none;
+  box-sizing:     border-box;
+}

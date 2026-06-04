@@ -1,0 +1,83 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   typography.css
+   Text scale, headings, labels, and body copy utilities.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* ── Heading scale ── */
+h1, .h1 {
+  font-size:   var(--text-4xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-tight);
+  color:       var(--color-text-primary);
+}
+
+h2, .h2 {
+  font-size:   var(--text-3xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-tight);
+  color:       var(--color-text-primary);
+}
+
+h3, .h3 {
+  font-size:   var(--text-2xl);
+  font-weight: var(--font-weight-semibold);
+  color:       var(--color-text-primary);
+}
+
+h4, .h4 {
+  font-size:   var(--text-xl);
+  font-weight: var(--font-weight-semibold);
+  color:       var(--color-text-primary);
+}
+
+h5, .h5 {
+  font-size:   var(--text-lg);
+  font-weight: var(--font-weight-semibold);
+  color:       var(--color-text-primary);
+}
+
+h6, .h6 {
+  font-size:   var(--text-md);
+  font-weight: var(--font-weight-semibold);
+  color:       var(--color-text-secondary);
+}
+
+/* ── Body / prose ── */
+.text-primary   { color: var(--color-text-primary);   }
+.text-secondary { color: var(--color-text-secondary); }
+.text-muted     { color: var(--color-text-muted);     }
+.text-disabled  { color: var(--color-text-disabled);  }
+.text-inverse   { color: var(--color-text-inverse);   }
+.text-brand     { color: var(--color-primary);        }
+.text-success   { color: var(--color-success);        }
+.text-warning   { color: var(--color-warning);        }
+.text-danger    { color: var(--color-danger);         }
+
+/* ── Size utilities ── */
+.text-2xs   { font-size: var(--text-2xs);  }
+.text-xs    { font-size: var(--text-xs);   }
+.text-sm    { font-size: var(--text-sm);   }
+.text-base  { font-size: var(--text-base); }
+.text-md    { font-size: var(--text-md);   }
+.text-lg    { font-size: var(--text-lg);   }
+.text-xl    { font-size: var(--text-xl);   }
+
+/* ── Weight utilities ── */
+.font-regular  { font-weight: var(--font-weight-regular);  }
+.font-medium   { font-weight: var(--font-weight-medium);   }
+.font-semibold { font-weight: var(--font-weight-semibold); }
+.font-bold     { font-weight: var(--font-weight-bold);     }
+
+/* ── Overline / label ── */
+.overline {
+  font-size:      var(--text-2xs);
+  font-weight:    var(--font-weight-bold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color:          var(--color-text-muted);
+}
+
+/* ── Mono ── */
+.font-mono {
+  font-family: var(--font-mono);
+}
