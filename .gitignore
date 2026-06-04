@@ -1,0 +1,22 @@
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environments
+venv/
+.venv/
+
+# Environment Files
+.env
+
+# Streamlit Secrets
+.streamlit/secrets.toml
+
+# Excel Files
+*.xlsx
+*.xls
+*.csv
+
+# Logs
+*.log
